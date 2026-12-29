@@ -693,7 +693,7 @@ export default function Home() {
                 category: "Full-Stack Web",
                 title: "SmartHire – Smart Recruitment Management System",
                 desc: "A full-stack recruitment platform that connects candidates and recruiters. Recruiters can post and manage job openings, while candidates can explore jobs, apply, upload resumes, and track application status.",
-                img: "/smarthire-preview.svg",
+                img: "/smarthire-preview.png",
                 tags: ["Python", "Flask", "MySQL", "SQLAlchemy", "HTML", "CSS", "JavaScript"],
                 liveUrl: "https://smarthire-production-d97152e7.up.railway.app/",
                 repoUrl: "https://github.com/udayreddy-86/SmartHire",
