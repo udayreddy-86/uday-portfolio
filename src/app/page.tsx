@@ -735,7 +735,7 @@ export default function Home() {
                     </div>
                   ) : (
                     <div className="mt-8">
-                      <a href="https://github.com/udayreddy-86" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-slate-300 transition-colors hover:text-cyan-400">
+                      <a href={p.id === "01" ? "https://github.com/udayreddy-86/ECE-AI-Chatbot" : "https://github.com/udayreddy-86"} className="inline-flex items-center gap-2 text-sm font-medium text-slate-300 transition-colors hover:text-cyan-400">
                         View on GitHub <ArrowUpRight size={16} />
                       </a>
                     </div>
