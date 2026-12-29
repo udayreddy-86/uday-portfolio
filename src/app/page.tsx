@@ -37,6 +37,17 @@ interface FormErrors {
   message?: string;
 }
 
+interface ProjectCardData {
+  id: string;
+  category: string;
+  title: string;
+  desc: string;
+  img: string;
+  tags: string[];
+  liveUrl?: string;
+  repoUrl?: string;
+}
+
 function ContactModal({ isOpen, onClose }: ContactModalProps) {
   const [formData, setFormData] = useState<FormState>({
     name: "",
@@ -672,12 +683,22 @@ export default function Home() {
             <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">Things I&apos;ve built.</h2>
           </div>
           <div className="grid gap-8 md:grid-cols-2">
-            {[
+            {([
               { id: "01", category: "AI / LLM", title: "ECE Syllabus AI Chatbot", desc: "An AI-powered assistant designed for ECE students to retrieve syllabus-aligned information and provide focused academic assistance.", img: "/ece-ai-chatbot.png", tags: ["Python", "Streamlit", "Local LLM", "JSON"] },
               { id: "02", category: "Embedded / Robotics", title: "Multimode Robotic System", desc: "A versatile robotic system designed with multiple operating modes, including line following and obstacle avoidance, with applications in automation and surveillance.", img: "/robotic-system.png", tags: ["Arduino", "Ultrasonic Sensor", "IR Sensor", "Motor Driver", "Embedded Systems"] },
               { id: "03", category: "Embedded / IoT", title: "Remote Surveillance System", desc: "A web-controlled robotic surveillance system using ESP32 and ESP32-CAM for remote monitoring, live video streaming, and real-time control through a mobile device.", img: "/remote-surveillance.png", tags: ["ESP32", "ESP32-CAM", "IoT", "HTTP", "WebSockets"] },
               { id: "04", category: "Web Development", title: "Product Landing Page", desc: "A responsive product landing page focused on clean UI, structured layouts, responsive design, and a polished user experience.", img: "/product-landing.png", tags: ["HTML5", "CSS3", "JavaScript", "Responsive Design"] },
-            ].map((p) => (
+              {
+                id: "05",
+                category: "Full-Stack Web",
+                title: "SmartHire – Smart Recruitment Management System",
+                desc: "A full-stack recruitment platform that connects candidates and recruiters. Recruiters can post and manage job openings, while candidates can explore jobs, apply, upload resumes, and track application status.",
+                img: "/smarthire-preview.svg",
+                tags: ["Python", "Flask", "MySQL", "SQLAlchemy", "HTML", "CSS", "JavaScript"],
+                liveUrl: "https://smarthire-production-d97152e7.up.railway.app/",
+                repoUrl: "https://github.com/udayreddy-86/SmartHire",
+              },
+            ] satisfies ProjectCardData[]).map((p) => (
               <article key={p.id} className="glass-card group overflow-hidden rounded-3xl transition-all duration-500 hover:-translate-y-2 hover:border-cyan-500/40 hover:shadow-2xl">
                 <div className="relative h-60 overflow-hidden border-b border-slate-800/80 bg-slate-900">
                   <Image src={p.img} alt={p.title} width={800} height={450} className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
@@ -693,11 +714,32 @@ export default function Home() {
                       <span key={t} className="rounded-full border border-slate-800 bg-slate-900/90 px-3 py-1.5 text-xs font-medium text-slate-400">{t}</span>
                     ))}
                   </div>
-                  <div className="mt-8">
-                    <a href="https://github.com/udayreddy-86" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-slate-300 transition-colors hover:text-cyan-400">
-                      View on GitHub <ArrowUpRight size={16} />
-                    </a>
-                  </div>
+                  {p.liveUrl && p.repoUrl ? (
+                    <div className="mt-8 flex flex-col gap-3 min-[400px]:flex-row">
+                      <a
+                        href={p.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-4 py-3 text-sm font-semibold text-slate-950 shadow-md shadow-cyan-500/15 transition hover:-translate-y-0.5 hover:brightness-110"
+                      >
+                        Live Demo <ArrowUpRight size={16} />
+                      </a>
+                      <a
+                        href={p.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/70 px-4 py-3 text-sm font-medium text-slate-200 transition hover:-translate-y-0.5 hover:border-cyan-500/50 hover:text-cyan-300"
+                      >
+                        <FaGithub size={16} /> GitHub <ArrowUpRight size={16} />
+                      </a>
+                    </div>
+                  ) : (
+                    <div className="mt-8">
+                      <a href="https://github.com/udayreddy-86" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-slate-300 transition-colors hover:text-cyan-400">
+                        View on GitHub <ArrowUpRight size={16} />
+                      </a>
+                    </div>
+                  )}
                 </div>
               </article>
             ))}
